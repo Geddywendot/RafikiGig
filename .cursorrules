@@ -1,0 +1,20 @@
+# Rafiki-Gig Strategic Guardrails
+
+## 1. Technical Stack Constraints
+- Language: TypeScript (Strict Mode)
+- Frontend: Next.js (App Router) + Tailwind CSS (Mobile-First)
+- Backend: Node.js (via Next.js API Routes or Express)
+- Database: PostgreSQL (via Prisma ORM)
+- Mobile Engine: PWA-First, React Native later.
+
+## 2. Security Standards (Non-Negotiable)
+- All financial logic (M-Pesa) MUST stay on the Server-side.
+- Use Zod for schema validation on every API request.
+- Implement rate-limiting for USSD and Web endpoints.
+- Secrets must NEVER be hardcoded; use .env.example for templates.
+- Enforce OWASP Top 10 mitigation strategies (SQLi, XSS protection).
+
+## 3. Mobile-First Directive
+- Default all CSS to mobile view (flex-col). Use 'md:' prefix only for desktop.
+- Assets: Use WebP for images and SVGs for icons.
+- Connectivity: Implement optimistic UI updates for slow 3G connections.

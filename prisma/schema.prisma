@@ -1,0 +1,44 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  phoneNumber  String        @unique
+  name         String?
+  trustScore   Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  jobs         Job[]         @relation("ClientJobs")
+  workerJobs   Job[]         @relation("WorkerJobs")
+  transactions Transaction[]
+}
+
+model Job {
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  amount       Float
+  status       String   @default("PENDING") // PENDING, ESCROW, COMPLETED, CANCELLED
+  clientId     String
+  client       User     @relation("ClientJobs", fields: [clientId], references: [id])
+  workerId     String?
+  worker       User?    @relation("WorkerJobs", fields: [workerId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Transaction {
+  id                 String   @id @default(uuid())
+  amount             Float
+  type               String   // DEPOSIT, WITHDRAWAL, ESCROW_HOLD, ESCROW_RELEASE
+  mpesaReceiptNumber String?  @unique
+  userId             String
+  user               User     @relation(fields: [userId], references: [id])
+  createdAt          DateTime @default(now())
+}
